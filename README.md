@@ -1,4 +1,4 @@
-# Smart Doctor Appointment System - C++ Version for CSE327
+# Smart Doctor Appointment System - CSE327
 
 This is a complete C++ console implementation based on the project proposal.
 It covers patients, doctors, admin, appointment booking, doctor search, availability slots,
