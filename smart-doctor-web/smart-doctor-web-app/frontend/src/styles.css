@@ -1,0 +1,486 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #08111f;
+  color: #f8fafc;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.login-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(20, 184, 166, .45), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(99, 102, 241, .45), transparent 35%),
+    linear-gradient(135deg, #07111f 0%, #111827 50%, #0f172a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.hero {
+  width: min(1180px, 100%);
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.glass {
+  background: rgba(255, 255, 255, .09);
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .35);
+  backdrop-filter: blur(20px);
+  border-radius: 32px;
+}
+
+.hero-card {
+  padding: 56px;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-card:after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  right: -60px;
+  top: -60px;
+  border-radius: 50%;
+  background: rgba(34, 211, 238, .28);
+  filter: blur(8px);
+}
+
+.logo {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 900;
+  letter-spacing: .4px;
+  color: #67e8f9;
+}
+
+.logo.mini {
+  font-size: 22px;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: .95;
+  margin: 30px 0 20px;
+}
+
+.hero p {
+  color: #cbd5e1;
+  max-width: 650px;
+  font-size: 18px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.hero-grid div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: rgba(255,255,255,.08);
+  padding: 18px;
+  border-radius: 20px;
+  color: #e2e8f0;
+}
+
+.login-card {
+  padding: 34px;
+  align-self: center;
+}
+
+.login-card h2 {
+  margin-top: 0;
+  font-size: 34px;
+}
+
+.role-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.role {
+  border: 0;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.10);
+  color: #e2e8f0;
+}
+
+.role.active {
+  background: linear-gradient(135deg, #22d3ee, #6366f1);
+  color: white;
+  font-weight: 800;
+}
+
+input, select {
+  width: 100%;
+  border: 1px solid rgba(148, 163, 184, .25);
+  background: rgba(15, 23, 42, .72);
+  color: #f8fafc;
+  padding: 14px 16px;
+  border-radius: 16px;
+  outline: none;
+  margin-bottom: 12px;
+}
+
+input:focus, select:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, .15);
+}
+
+.primary-btn {
+  border: 0;
+  background: linear-gradient(135deg, #06b6d4, #4f46e5);
+  color: white;
+  padding: 14px 18px;
+  border-radius: 16px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 14px 30px rgba(79, 70, 229, .28);
+}
+
+.link-btn {
+  margin-top: 12px;
+  border: 0;
+  background: transparent;
+  color: #67e8f9;
+  display: block;
+}
+
+.message, .toast {
+  color: #fde68a;
+  background: rgba(245, 158, 11, .12);
+  border: 1px solid rgba(245, 158, 11, .35);
+  padding: 12px 14px;
+  border-radius: 14px;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 290px 1fr;
+}
+
+.app-shell.patient {
+  background: linear-gradient(135deg, #04111f, #082f49);
+}
+
+.app-shell.doctor {
+  background: linear-gradient(135deg, #06161d, #064e3b);
+}
+
+.app-shell.admin {
+  background: linear-gradient(135deg, #141018, #4c1d95);
+}
+
+.sidebar {
+  padding: 28px;
+  border-right: 1px solid rgba(255,255,255,.10);
+  background: rgba(2, 6, 23, .58);
+  backdrop-filter: blur(16px);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.profile-box {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.10);
+  padding: 20px;
+  border-radius: 24px;
+}
+
+.profile-box h3 {
+  margin: 0 0 10px;
+}
+
+.profile-box p {
+  color: #cbd5e1;
+  word-break: break-all;
+}
+
+.logout {
+  width: 100%;
+  margin-top: 22px;
+  padding: 14px;
+  border: 0;
+  border-radius: 16px;
+  background: rgba(239, 68, 68, .18);
+  color: #fecaca;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+
+.dashboard-area {
+  padding: 34px;
+  overflow: auto;
+}
+
+.top {
+  min-height: 220px;
+  border-radius: 34px;
+  padding: 34px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  background:
+    radial-gradient(circle at top right, rgba(14, 165, 233, .40), transparent 30%),
+    rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 24px 70px rgba(0,0,0,.28);
+}
+
+.doctor-top {
+  background:
+    radial-gradient(circle at top right, rgba(16, 185, 129, .38), transparent 30%),
+    rgba(255,255,255,.08);
+}
+
+.admin-top {
+  background:
+    radial-gradient(circle at top right, rgba(168, 85, 247, .44), transparent 30%),
+    rgba(255,255,255,.08);
+}
+
+.top h1 {
+  margin: 0;
+  font-size: 44px;
+}
+
+.top p {
+  color: #cbd5e1;
+  font-size: 17px;
+}
+
+.stats-grid {
+  margin: 24px 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.stat-card {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.11);
+  border-radius: 26px;
+  padding: 22px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.stat-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,.12);
+  color: #67e8f9;
+}
+
+.stat-card p {
+  margin: 0;
+  color: #cbd5e1;
+}
+
+.stat-card h2 {
+  margin: 4px 0 0;
+  font-size: 30px;
+}
+
+.panel {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.11);
+  border-radius: 30px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.panel h2 {
+  margin-top: 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.form-grid input,
+.form-grid select {
+  margin-bottom: 0;
+}
+
+.cards {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.data-card {
+  background: rgba(15, 23, 42, .62);
+  border: 1px solid rgba(148, 163, 184, .16);
+  border-radius: 24px;
+  padding: 20px;
+}
+
+.data-card h3 {
+  margin-top: 0;
+}
+
+.data-card p {
+  color: #67e8f9;
+  font-weight: 800;
+}
+
+.data-card small {
+  color: #cbd5e1;
+}
+
+.data-card button, .actions button {
+  margin-top: 12px;
+  border: 0;
+  border-radius: 14px;
+  background: rgba(34, 211, 238, .14);
+  color: #67e8f9;
+  padding: 10px 12px;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.table {
+  display: grid;
+  gap: 12px;
+}
+
+.row {
+  background: rgba(15, 23, 42, .58);
+  border: 1px solid rgba(148, 163, 184, .14);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+}
+
+.row p {
+  margin: 6px 0;
+  color: #cbd5e1;
+}
+
+.row small {
+  color: #94a3b8;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 900;
+  background: rgba(255,255,255,.12);
+  color: #e2e8f0;
+}
+
+.badge.patient {
+  background: rgba(14, 165, 233, .18);
+  color: #bae6fd;
+}
+
+.badge.doctor {
+  background: rgba(16, 185, 129, .18);
+  color: #bbf7d0;
+}
+
+.badge.admin {
+  background: rgba(168, 85, 247, .20);
+  color: #e9d5ff;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.tiny-input {
+  max-width: 110px;
+  padding: 10px 12px;
+  margin: 12px 0 0;
+}
+
+.notice {
+  background: rgba(34, 211, 238, .10);
+  border: 1px solid rgba(34, 211, 238, .25);
+  padding: 14px;
+  border-radius: 16px;
+  margin-bottom: 10px;
+}
+
+.prescription {
+  color: #bbf7d0 !important;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 980px) {
+  .hero, .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+  }
+
+  .stats-grid, .cards, .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .top, .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
